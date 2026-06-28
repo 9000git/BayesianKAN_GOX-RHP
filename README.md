@@ -132,7 +132,6 @@ This mirrors the manuscript workflow, where model-guided iterations progressivel
 
 ## Citation
 
-If this code is used, please cite the associated manuscript:
 [1]https://doi.org/10.1021/acs.jcim.5c02871
 [2]https://github.com/bayesian-optimization/BayesianOptimization
 [3]https://doi.org/10.48550/arXiv.2404.19756
