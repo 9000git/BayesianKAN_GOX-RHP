@@ -38,7 +38,6 @@ Generated files may include:
 opt_kan.txt              # Formula and model metrics
 train_transformed.txt    # Quantile-transformed training data
 test_transformed.txt     # Quantile-transformed test data
-recommendation.json      # Optional recommendation output
 ```
 
 ## Data Format
@@ -60,7 +59,7 @@ If a different column order is used, update the interpretation of `x1-x4` consis
 Create a Python environment and install the required packages:
 
 ```bash
-pip install numpy scipy pandas scikit-learn sympy matplotlib torch optuna bayesian-optimization pykan
+pip install numpy scipy pandas scikit-learn sympy matplotlib torch bayesian-optimization pykan
 ```
 
 Notes:
@@ -110,17 +109,8 @@ Use the trained formula to recommend a new formulation under a mixture constrain
 For the provided percentage-based data, where `x1+x2+x3+x4 = 100`, run:
 
 ```bash
-python recommend_from_formula_constrained.py ^
-  --formula-pickle ./kan.pickle ^
-  --data-file ./train.txt ^
-  --sum-indices 1,2,3,4 ^
-  --sum-target 100 ^
-  --transform-features ^
-  --optimizer bo ^
-  --output-json recommendation.json
+python recommend_from_formula_constrained.py
 ```
-
-On Linux/macOS, replace `^` with `\` for line continuation.
 
 The recommendation script:
 
@@ -128,38 +118,7 @@ The recommendation script:
 - Uses the data file to infer variable bounds.
 - Applies the same quantile feature transformation when `--transform-features` is enabled.
 - Enforces the equality constraint over selected variables.
-- Prints the best predicted formulation and optionally saves it to JSON.
-
-## Optimizer Options
-
-Bayesian optimization:
-
-```bash
-python recommend_from_formula_constrained.py --optimizer bo --bo-init-points 20 --bo-n-iter 20
-```
-
-SLSQP constrained optimization:
-
-```bash
-python recommend_from_formula_constrained.py --optimizer slsqp --n-starts 40 --maxiter 600
-```
-
-Use `--goal max` to maximize the predicted response or `--goal min` to minimize it.
-
-## Common Parameters
-
-```text
---formula-pickle     Path to the saved symbolic formula, default: ./kan.pickle
---formula-expr       Direct formula string, optional
---formula-file       Text file containing a formula, optional
---data-file          txt/csv/xlsx file used for bounds and transformations
---bounds             Manual bounds, format: "lo1,hi1;lo2,hi2;..."
---sum-indices        1-based variables constrained by the sum, default: 1,2,3,4
---sum-target         Target sum for constrained variables
---transform-features Apply QuantileTransformer to features before formula evaluation
---transform-label    Inverse-transform predicted label values
---output-json        Save recommendation result as JSON
-```
+- Prints the best predicted formulation.
 
 ## Suggested Closed-Loop Use
 
@@ -174,5 +133,6 @@ This mirrors the manuscript workflow, where model-guided iterations progressivel
 ## Citation
 
 If this code is used, please cite the associated manuscript:
-
-Zhang et al., **Construction of Protein-Random Heteropolymer Conjugates with Superior Thermal Stability via Data-Efficient Bayesian Optimization**.
+[1]https://doi.org/10.1021/acs.jcim.5c02871
+[2]https://github.com/bayesian-optimization/BayesianOptimization
+[3]https://doi.org/10.48550/arXiv.2404.19756
